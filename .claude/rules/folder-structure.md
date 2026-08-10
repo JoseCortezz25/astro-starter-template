@@ -53,8 +53,8 @@ Estructura del proyecto basada en **Screaming Architecture + Atomic Design** ada
 │       │   └── features.ts
 │       └── messages.ts
 │
-├── content/                        # [RESERVADO] Content Collections de Astro
-│   ├── config.ts
+├── content.config.ts               # [RESERVADO] Schemas de Content Collections (Astro 6+)
+├── content/
 │   └── blog/
 │       └── first-post.md
 │
@@ -103,7 +103,8 @@ Estructura del proyecto basada en **Screaming Architecture + Atomic Design** ada
 | Utilidad pura                        | `src/lib/utils.ts`                      |
 | Endpoint servidor                    | `src/pages/api/{name}.ts`               |
 | Schema Zod (form)                    | `src/domains/{domain}/{name}.schema.ts` |
-| Content collections                  | `src/content/`                          |
+| Content collections (config)         | `src/content.config.ts`                 |
+| Content collections (data)           | `src/content/`                          |
 | Assets optimizados                   | `src/assets/`                           |
 | Assets estáticos (sin procesar)      | `public/`                               |
 
