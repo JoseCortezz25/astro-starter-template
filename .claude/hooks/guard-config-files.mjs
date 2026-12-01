@@ -18,10 +18,13 @@ const EXACT_FILES = new Set([
   ".prettierrc.json",
   ".prettierignore",
   "commitlint.config.mjs",
-  "pnpm-lock.yaml"
+  "pnpm-lock.yaml",
 ]);
 
-const PROTECTED_DIRS = [".husky" + sep, "src" + sep + "components" + sep + "ui" + sep];
+const PROTECTED_DIRS = [
+  ".husky" + sep,
+  "src" + sep + "components" + sep + "ui" + sep,
+];
 
 async function readStdin() {
   const chunks = [];
@@ -40,9 +43,9 @@ function deny(reason) {
       hookSpecificOutput: {
         hookEventName: "PreToolUse",
         permissionDecision: "deny",
-        permissionDecisionReason: reason
-      }
-    })
+        permissionDecisionReason: reason,
+      },
+    }),
   );
 }
 
@@ -59,9 +62,12 @@ try {
   const relPath = relative(projectRoot, abs);
   if (isProtected(relPath)) {
     deny(
-      `${relPath} is a protected config/tooling file. It must be edited manually by the user, not by the AI. Ask the user to make this change themselves.`
+      `${relPath} is a protected config/tooling file. It must be edited manually by the user, not by the AI. Ask the user to make this change themselves.`,
     );
   }
 } catch {
-  // Malformed stdin, JSON parse errors, etc. -- fail open (allow).
+  process.stderr.write(
+    "BLOCKED: Invalid hook input. Repair the hook payload before retrying.\n",
+  );
+  process.exit(2);
 }

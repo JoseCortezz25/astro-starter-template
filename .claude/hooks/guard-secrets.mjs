@@ -14,7 +14,7 @@ const SECRET_BASENAME_PATTERNS = [
   /\.p12$/,
   /\.pfx$/,
   /credentials/i,
-  /secrets?\.(json|ya?ml|toml)$/i
+  /secrets?\.(json|ya?ml|toml)$/i,
 ];
 
 async function readStdin() {
@@ -29,9 +29,9 @@ function deny(reason) {
       hookSpecificOutput: {
         hookEventName: "PreToolUse",
         permissionDecision: "deny",
-        permissionDecisionReason: reason
-      }
-    })
+        permissionDecisionReason: reason,
+      },
+    }),
   );
 }
 
@@ -54,9 +54,12 @@ try {
     SECRET_BASENAME_PATTERNS.some((pattern) => pattern.test(name))
   ) {
     deny(
-      `${relPath} looks like a secrets/credentials file. It must never be read or edited by the AI. Ask the user to handle it directly.`
+      `${relPath} looks like a secrets/credentials file. It must never be read or edited by the AI. Ask the user to handle it directly.`,
     );
   }
 } catch {
-  // Malformed stdin, JSON parse errors, etc. -- fail open (allow).
+  process.stderr.write(
+    "BLOCKED: Invalid hook input. Repair the hook payload before retrying.\n",
+  );
+  process.exit(2);
 }

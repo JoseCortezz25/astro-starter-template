@@ -8,14 +8,14 @@
  */
 
 const DANGEROUS_PATTERNS = [
-  /git\s+push/,
+  /git\s+(?:(?:-C|-c|--git-dir|--work-tree)\s+\S+\s+)*push\b/,
   /git\s+reset\s+--hard/,
   /git\s+clean\b.*-[a-z]*f[a-z]*\b/,
   /git\s+branch\s+-D/,
   /git\s+checkout\s+\./,
   /git\s+restore\s+\./,
   /push\s+--force/,
-  /reset\s+--hard/
+  /reset\s+--hard/,
 ];
 
 async function readStdin() {
@@ -32,11 +32,14 @@ try {
   for (const pattern of DANGEROUS_PATTERNS) {
     if (pattern.test(command)) {
       process.stderr.write(
-        `BLOCKED: '${command}' matches dangerous pattern '${pattern}'. The user has prevented you from doing this.\n`
+        `BLOCKED: '${command}' matches dangerous pattern '${pattern}'. The user has prevented you from doing this.\n`,
       );
       process.exit(2);
     }
   }
 } catch {
-  // Malformed stdin, JSON parse errors, etc. -- fail open (allow).
+  process.stderr.write(
+    "BLOCKED: Invalid hook input. Repair the hook payload before retrying.\n",
+  );
+  process.exit(2);
 }

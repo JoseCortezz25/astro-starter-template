@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 
-import { Button } from "./button";
+import { Button } from "./ui/button";
 
 test("an enabled button exposes its label and handles a click", async () => {
   const onClick = vi.fn();

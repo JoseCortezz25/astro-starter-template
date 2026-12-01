@@ -4,4 +4,7 @@ coverage
 .astro
 node_modules
 pnpm-lock.yaml
-.claude
+
+# Local indexes and harness caches
+.codegraph
+.atl

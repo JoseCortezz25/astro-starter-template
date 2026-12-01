@@ -22,9 +22,9 @@ function deny(reason) {
       hookSpecificOutput: {
         hookEventName: "PreToolUse",
         permissionDecision: "deny",
-        permissionDecisionReason: reason
-      }
-    })
+        permissionDecisionReason: reason,
+      },
+    }),
   );
 }
 
@@ -41,9 +41,12 @@ try {
   const relPath = relative(projectRoot, abs);
   if (BARREL_BASENAMES.has(basename(relPath)) && relPath !== EXCEPTION_PATH) {
     deny(
-      `${relPath} is a barrel file (index.ts/index.tsx). This project forbids barrel files per migration-rules.md — the only exception is src/utils/index.ts. Use direct imports instead, or ask the user if this file is genuinely needed.`
+      `${relPath} is a barrel file (index.ts/index.tsx). This project forbids barrel files per migration-rules.md — the only exception is src/utils/index.ts. Use direct imports instead, or ask the user if this file is genuinely needed.`,
     );
   }
 } catch {
-  // Malformed stdin, JSON parse errors, etc. -- fail open (allow).
+  process.stderr.write(
+    "BLOCKED: Invalid hook input. Repair the hook payload before retrying.\n",
+  );
+  process.exit(2);
 }

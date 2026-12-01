@@ -12,8 +12,6 @@ export default defineConfig(
       "storybook-static/**",
       "coverage/**",
       "src/components/ui/**/*",
-      "!src/components/ui/*.test.tsx",
-      "!src/components/ui/*.stories.tsx",
       ".claude/**",
     ],
   },
