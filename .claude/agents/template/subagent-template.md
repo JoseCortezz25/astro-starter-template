@@ -1,12 +1,18 @@
-# Author an optional Claude role
+# Author a specialist adapter
 
-This is an authoring note, not a registered agent definition.
-Create a role only when recurring tasks benefit from a bounded specialty.
-Use valid `name` and `description` frontmatter and the minimum required tools;
-read-only planning/review roles use `Read, Glob, Grep`.
+This is an authoring note, not an agent definition. Add a specialty only when
+recurring work benefits from it; put its procedure, output and completion check
+in `docs/workflows/<role>.md` and route it from `docs/workflows/README.md`.
 
-The role should read `AGENTS.md`, route to the matching canonical `docs/`
-reference, then return affected paths, evidence, assumptions and checks.
-Preserve authorization boundaries and use runtime-supplied identities only.
-Keep policy in `docs/`, not copied into the role. Test discovery manually in a
-fresh Claude session before claiming support.
+Create `.claude/agents/<role>.md` with `name`, `description` and the minimal tool
+set, and `.opencode/agents/<role>.md` with `description` and `mode: subagent`.
+Point both bodies to `AGENTS.md`, `docs/workflows/artifacts.md` and that same
+procedure. Describe when to invoke the role in its description; do not pin a
+provider model or copy canonical policy into two places.
+
+For document-producing roles, permit only authorized artifact work in the
+procedure; tool availability alone is not authorization. Keep application writes,
+commands and installs with the implementation owner. Require evidence, output
+path or inline result, checks/gaps, assumptions and next owner. Session identity
+is optional and runtime-owned. Verify both adapters and their links statically;
+claim live discovery only after testing fresh sessions in each runtime.

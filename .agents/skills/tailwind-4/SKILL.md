@@ -5,7 +5,7 @@ description: >
   Trigger: When styling with Tailwind - cn(), theme variables, no var() in className.
 license: Apache-2.0
 metadata:
-  version: '1.1'
+  version: "1.1"
 ---
 
 ## Styling Decision Tree
@@ -32,23 +32,29 @@ Library can't use class?→ style prop with var() constants
 <div className="text-slate-400" />
 ```
 
-### Never Use Hex Colors
+### Prefer theme colors
 
 ```typescript
-// ❌ NEVER: Hex colors in className
+// Avoid literal colors when a project token exists
 <p className="text-[#ffffff]" />
 <div className="bg-[#1e293b]" />
 
-// ✅ ALWAYS: Use Tailwind color classes
+// Use existing semantic/project utilities first
 <p className="text-white" />
 <div className="bg-slate-800" />
 ```
 
+Read `src/styles/global.css` and `docs/standards/team-conventions.md` first.
+For supplied design values, follow `.agents/skills/figma-to-code/SKILL.md`:
+resolve aliases and existing tokens, add a reusable missing token when authorized,
+and allow arbitrary literal colors only for a genuine one-off with no equivalent.
+Do not replace a supplied color with a visually similar stock palette value.
+
 ## The cn() Utility
 
 ```typescript
-import { clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -190,8 +196,8 @@ const CHART_COLORS = {
 <div className="top-[117px]" />
 <div className="grid-cols-[1fr_2fr_1fr]" />
 
-// ❌ Don't use for colors - use theme instead
-<div className="bg-[#1e293b]" />  // NO
+// Prefer an existing color token; arbitrary color is only a tokenless one-off
+<div className="bg-primary" />
 ```
 
 ## Keywords

@@ -5,7 +5,10 @@ description: Enforce project-specific Git commit message conventions compatible 
 
 # Commit Conventions
 
-This project enforces strict commit message rules validated by **commitlint** and a custom pre-commit hook. Every commit message **must** pass both checks or the commit will be aborted.
+Read `commitlint.config.mjs` and `.husky/commit-msg` for the installed validators;
+they are authoritative over examples here. Use Conventional Commits and English
+descriptions. Never add AI attribution or a `Co-Authored-By` trailer. A request
+for a message alone does not authorize staging, committing or publishing.
 
 ---
 
@@ -38,11 +41,11 @@ This project enforces strict commit message rules validated by **commitlint** an
 | `ci`       | CI/CD pipeline changes                           |
 | `revert`   | Reverting a previous commit                      |
 
-### Validation Regex (from pre-commit hook)
+### Validation
 
-```
-^(feat|fix|chore|docs|test|style|refactor|perf|build|ci|revert)(\(.+?\))?: .{1,}$
-```
+Commit messages are checked at `commit-msg`, not inferred from a prose regex.
+Inspect the actual hook and commitlint configuration before claiming that a
+message passed. Pre-commit source checks are a separate concern.
 
 ---
 
