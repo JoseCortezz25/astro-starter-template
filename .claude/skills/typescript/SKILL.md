@@ -5,31 +5,31 @@ description: >
   Trigger: When writing TypeScript code - types, interfaces, generics.
 license: Apache-2.0
 metadata:
-  version: '1.0'
+  version: "1.0"
 ---
 
-## Const Types Pattern (REQUIRED)
+## Runtime values and literal unions
 
 ```typescript
-// ✅ ALWAYS: Create const object first, then extract type
+// Use an object when runtime values are also needed
 const STATUS = {
-  ACTIVE: 'active',
-  INACTIVE: 'inactive',
-  PENDING: 'pending'
+  ACTIVE: "active",
+  INACTIVE: "inactive",
+  PENDING: "pending",
 } as const;
 
-type Status = (typeof STATUS)[keyof typeof STATUS];
+type RuntimeStatus = (typeof STATUS)[keyof typeof STATUS];
 
-// ❌ NEVER: Direct union types
-type Status = 'active' | 'inactive' | 'pending';
+// A direct union is appropriate for type-only alternatives
+type Status = "active" | "inactive" | "pending";
 ```
 
-**Why?** Single source of truth, runtime values, autocomplete, easier refactoring.
+**Choose by use:** derive types from runtime values when both are needed; use literal unions for type-only alternatives.
 
-## Flat Interfaces (REQUIRED)
+## Name reusable nested shapes
 
 ```typescript
-// ✅ ALWAYS: One level depth, nested objects → dedicated interface
+// Extract nested shapes when they are reused or improve readability
 interface UserAddress {
   street: string;
   city: string;
@@ -45,9 +45,9 @@ interface Admin extends User {
   permissions: string[];
 }
 
-// ❌ NEVER: Inline nested objects
+// Inline nested shapes are valid for small, local structures
 interface User {
-  address: { street: string; city: string }; // NO!
+  address: { street: string; city: string };
 }
 ```
 
@@ -57,7 +57,7 @@ interface User {
 // ✅ Use unknown for truly unknown types
 function parse(input: unknown): User {
   if (isUser(input)) return input;
-  throw new Error('Invalid input');
+  throw new Error("Invalid input");
 }
 
 // ✅ Use generics for flexible types
@@ -72,14 +72,14 @@ function parse(input: any): any {}
 ## Utility Types
 
 ```typescript
-Pick<User, 'id' | 'name'>; // Select fields
-Omit<User, 'id'>; // Exclude fields
+Pick<User, "id" | "name">; // Select fields
+Omit<User, "id">; // Exclude fields
 Partial<User>; // All optional
 Required<User>; // All required
 Readonly<User>; // All readonly
 Record<string, User>; // Object type
-Extract<Union, 'a' | 'b'>; // Extract from union
-Exclude<Union, 'a'>; // Exclude from union
+Extract<Union, "a" | "b">; // Extract from union
+Exclude<Union, "a">; // Exclude from union
 NonNullable<T | null>; // Remove null/undefined
 ReturnType<typeof fn>; // Function return type
 Parameters<typeof fn>; // Function params tuple
@@ -90,10 +90,10 @@ Parameters<typeof fn>; // Function params tuple
 ```typescript
 function isUser(value: unknown): value is User {
   return (
-    typeof value === 'object' &&
+    typeof value === "object" &&
     value !== null &&
-    'id' in value &&
-    'name' in value
+    "id" in value &&
+    "name" in value
   );
 }
 ```
@@ -101,8 +101,8 @@ function isUser(value: unknown): value is User {
 ## Import Types
 
 ```typescript
-import type { User } from './types';
-import { createUser, type Config } from './utils';
+import type { User } from "./types";
+import { createUser, type Config } from "./utils";
 ```
 
 ## Keywords

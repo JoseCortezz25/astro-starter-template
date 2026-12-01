@@ -1,124 +1,43 @@
 ---
 name: react-19
-description: >
-  React 19 patterns with React Compiler.
-  Trigger: When writing React components - no useMemo/useCallback needed.
+description: "Use when implementing or reviewing React islands in this Astro project."
 license: Apache-2.0
 metadata:
-  version: '1.0'
+  version: "2.0"
 ---
 
-## No Manual Memoization (REQUIRED)
+# React islands in Astro
 
-```typescript
-// ✅ React Compiler handles optimization automatically
-function Component({ items }) {
-  const filtered = items.filter(x => x.active);
-  const sorted = filtered.sort((a, b) => a.name.localeCompare(b.name));
+Read `docs/architecture/astro.md` for rendering boundaries and
+`docs/guides/development.md` for tests and stories.
 
-  const handleClick = (id) => {
-    console.log(id);
-  };
+## Implementation
 
-  return <List items={sorted} onClick={handleClick} />;
-}
+1. Inspect the calling `.astro` file and decide whether browser interaction is
+   needed. Add an explicit `client:*` directive at that boundary when it is.
+2. Use ordinary React hooks and typed props within the island. Prefer local
+   state; split roots do not share React context automatically.
+3. Keep credentials and server adapters outside its browser import graph.
+   Receive explicit public DTOs rather than entire backend records.
+4. Use named value imports where convenient and namespace type imports when
+   established by an existing primitive. Follow the installed lint config.
+5. React Compiler is not enabled merely by installing React 19. Check actual
+   configuration before assuming automatic memoization; optimize measured
+   bottlenecks rather than requiring or banning useMemo/useCallback.
 
-// ❌ NEVER: Manual memoization
-const filtered = useMemo(() => items.filter(x => x.active), [items]);
-const handleClick = useCallback((id) => console.log(id), []);
-```
+## React 19 APIs
 
-## Imports (REQUIRED)
+A function component may receive a typed `ref` prop. Existing library primitives
+using `forwardRef` do not require a gratuitous rewrite. Use `use()` for supported
+promise/context reads only when its Suspense/data lifecycle is established;
+it is not a reason to pass an unserializable promise across an Astro boundary.
 
-```typescript
-// ✅ ALWAYS: Named imports
-import { useState, useEffect, useRef } from 'react';
+React form state APIs do not install a server runtime. Use Astro Actions or
+endpoints only after the architecture guide's deployment and authorization
+requirements are satisfied. Next.js directives and revalidation helpers are
+not this project's server boundary.
 
-// ❌ NEVER
-import React from 'react';
-import * as React from 'react';
-```
+## Completion
 
-## Server Components First
-
-```typescript
-// ✅ Server Component (default) - no directive
-export default async function Page() {
-  const data = await fetchData();
-  return <ClientComponent data={data} />;
-}
-
-// ✅ Client Component - only when needed
-"use client";
-export function Interactive() {
-  const [state, setState] = useState(false);
-  return <button onClick={() => setState(!state)}>Toggle</button>;
-}
-```
-
-## When to use "use client"
-
-- useState, useEffect, useRef, useContext
-- Event handlers (onClick, onChange)
-- Browser APIs (window, localStorage)
-
-## use() Hook
-
-```typescript
-import { use } from "react";
-
-// Read promises (suspends until resolved)
-function Comments({ promise }) {
-  const comments = use(promise);
-  return comments.map(c => <div key={c.id}>{c.text}</div>);
-}
-
-// Conditional context (not possible with useContext!)
-function Theme({ showTheme }) {
-  if (showTheme) {
-    const theme = use(ThemeContext);
-    return <div style={{ color: theme.primary }}>Themed</div>;
-  }
-  return <div>Plain</div>;
-}
-```
-
-## Actions & useActionState
-
-```typescript
-"use server";
-async function submitForm(formData: FormData) {
-  await saveToDatabase(formData);
-  revalidatePath("/");
-}
-
-// With pending state
-import { useActionState } from "react";
-
-function Form() {
-  const [state, action, isPending] = useActionState(submitForm, null);
-  return (
-    <form action={action}>
-      <button disabled={isPending}>
-        {isPending ? "Saving..." : "Save"}
-      </button>
-    </form>
-  );
-}
-```
-
-## ref as Prop (No forwardRef)
-
-```typescript
-// ✅ React 19: ref is just a prop
-function Input({ ref, ...props }) {
-  return <input ref={ref} {...props} />;
-}
-
-// ❌ Old way (unnecessary now)
-const Input = forwardRef((props, ref) => <input ref={ref} {...props} />);
-```
-
-## Keywords
-
-react, react 19, compiler, useMemo, useCallback, server components, use hook
+Return the hydration choice and observed React test/story results. Report page
+hydration and browser accessibility as unverified if no browser was exercised.

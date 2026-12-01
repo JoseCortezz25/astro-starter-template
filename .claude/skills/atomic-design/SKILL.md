@@ -7,17 +7,17 @@ description: Guide for creating, componentizing, and refactoring UI components f
 
 This skill teaches **how to classify and build decoupled components** following Atomic Design. The scope is deliberate: classify correctly, build correctly. Business logic, routing, and state management live elsewhere in the app architecture — this skill does not dictate those.
 
-## Mandatory vs Optional Levels
+## Optional composition vocabulary
 
-| Level       | Status        | Notes                                                                                   |
-| ----------- | ------------- | --------------------------------------------------------------------------------------- |
-| ⚛️ Atom     | **Mandatory** | Always applies in every project                                                         |
-| 🧪 Molecule | **Mandatory** | Always applies in every project                                                         |
-| 🦠 Organism | **Mandatory** | Always applies in every project                                                         |
-| 🧩 Template | **Optional**  | Skip if the framework provides layout conventions (e.g. Astro `src/layouts/`, Next.js `layout.tsx`)           |
-| 📄 Page     | **Optional**  | Skip if the framework owns routing and page structure (e.g. Astro `src/pages/`, Next.js `app/` or `pages/`) |
+| Level       | Status       | Notes                                                                                                       |
+| ----------- | ------------ | ----------------------------------------------------------------------------------------------------------- |
+| ⚛️ Atom     | **Optional** | Use when the distinction improves composition                                                               |
+| 🧪 Molecule | **Optional** | Use when the distinction improves composition                                                               |
+| 🦠 Organism | **Optional** | Use when the distinction improves composition                                                               |
+| 🧩 Template | **Optional** | Skip if the framework provides layout conventions (e.g. Astro `src/layouts/`, Next.js `layout.tsx`)         |
+| 📄 Page     | **Optional** | Skip if the framework owns routing and page structure (e.g. Astro `src/pages/`, Next.js `app/` or `pages/`) |
 
-**The mandatory core is always Atom → Molecule → Organism.** Templates and Pages are useful in framework-agnostic projects or when the app has no built-in layout/routing conventions. When the framework already handles those concerns — like Astro does via `src/layouts/` and `src/pages/` — imposing them as extra component folders creates unnecessary duplication. In those cases, skip them and let the framework own that layer.
+**Use these levels as vocabulary, not required folders.** Keep existing useful compositions and introduce a layer only when it clarifies reuse. Templates and Pages are useful in framework-agnostic projects or when the app has no built-in layout/routing conventions. When the framework already handles those concerns — like Astro does via `src/layouts/` and `src/pages/` — imposing them as extra component folders creates unnecessary duplication. In those cases, skip them and let the framework own that layer.
 
 ---
 
@@ -123,13 +123,13 @@ A template instance populated with real content, connected to the app. This is w
 
 ```
 Is it a single HTML element / design token / icon with visual states only?
-└─ YES → Atom ✅ mandatory
+└─ YES → Atom optional
 
 Does it combine 2+ atoms into one functional UI unit? No API calls, no app state?
-└─ YES → Molecule ✅ mandatory
+└─ YES → Molecule optional
 
 Does it represent a complete, identifiable section of the UI? May use app state/hooks?
-└─ YES → Organism ✅ mandatory
+└─ YES → Organism optional
 
 Does it only define the spatial layout / grid structure? (and framework doesn't own this)
 └─ YES → Template ⚙️ optional

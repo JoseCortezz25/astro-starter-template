@@ -1,43 +1,40 @@
-# Astro Starter Kit: Minimal
+# Astro application starter
+
+Astro pages and layouts with React islands, TypeScript, Tailwind CSS,
+shadcn/ui and Zod. Vitest covers logic and React components; Storybook documents
+React UI. Static output is the default; a server adapter is a project decision.
+
+## Start
+
+Use the Node and pnpm versions declared in `package.json`.
 
 ```sh
-pnpm create astro@latest -- --template minimal
+pnpm install
+pnpm dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Verify
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build
+pnpm build-storybook
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Run `pnpm storybook` for interactive component development. See
+[development](docs/guides/development.md) for check scope and limitations.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Build with an AI assistant
 
-Any static assets, like images, can be placed in the `public/` directory.
+Start Claude Code or OpenCode at the repository root. Both use the same
+[project instructions](AGENTS.md); [setup and prompt examples](docs/guides/ai-harness.md)
+explain entrypoints, commands and tool boundaries. No provider keys, MCP servers
+or paid model are configured by this repository.
 
-## 🧞 Commands
+## Documentation
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `pnpm install`         | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- [Documentation index](docs/README.md): task-based reference routing and ownership.
+- [Astro architecture](docs/architecture/astro.md): landing pages, content and applications.
+- [Adaptation research](docs/research/harness-adaptation.md): what carries over from Next.js and why.
