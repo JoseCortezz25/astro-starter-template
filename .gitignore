@@ -1,5 +1,7 @@
 # build output
 dist/
+storybook-static/
+coverage/
 # generated types
 .astro/
 

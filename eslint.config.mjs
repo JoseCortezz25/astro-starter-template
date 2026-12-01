@@ -1,11 +1,21 @@
 import js from "@eslint/js";
+import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
 import astro from "eslint-plugin-astro";
 import eslintConfigPrettier from "eslint-config-prettier";
 
-export default tseslint.config(
+export default defineConfig(
   {
-    ignores: ["dist/**", ".astro/**", "src/components/ui/**", ".claude/**"],
+    ignores: [
+      "dist/**",
+      ".astro/**",
+      "storybook-static/**",
+      "coverage/**",
+      "src/components/ui/**/*",
+      "!src/components/ui/*.test.tsx",
+      "!src/components/ui/*.stories.tsx",
+      ".claude/**",
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
