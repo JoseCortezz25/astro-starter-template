@@ -5,10 +5,10 @@ it does not select a model, install remote tools or assume access to secrets.
 
 ## Entrypoints and loading
 
-| Runtime     | Entry                                              | Task context                             |
-| ----------- | -------------------------------------------------- | ---------------------------------------- |
-| Claude Code | `CLAUDE.md` imports `AGENTS.md` using `@AGENTS.md` | Scoped `.claude/rules/` route to `docs/` |
-| OpenCode    | Root `AGENTS.md` discovered by the runtime         | Router paths are read on demand          |
+| Runtime     | Entry                                              | Task context                                           |
+| ----------- | -------------------------------------------------- | ------------------------------------------------------ |
+| Claude Code | `CLAUDE.md` imports `AGENTS.md` using `@AGENTS.md` | Scoped `.claude/rules/` route to shared standards      |
+| OpenCode    | Root `AGENTS.md` discovered by the runtime         | Root `RULES.md` and task references are read on demand |
 
 `.CLAUDE.md` is only a legacy notice, not a supported loader filename.
 `opencode.json` declares the official schema without duplicating the root
@@ -34,12 +34,17 @@ Both providers have Markdown commands in their native `commands/` folders:
 - `/astro-check <scope>`: run existing checks, report evidence; no fixes.
 - `/figma-to-code <reference>`: implement an explicitly requested design using
   existing tokens; report inaccessible design data rather than guessing it.
-- `/ui-to-json <brief>`: produce a structured prompt without writing application code.
+- `/ui-to-json <brief>`: produce/refine detailed `web_structure` JSON without
+  application code; save a prompt file only when explicitly requested.
 
-The small adapters route to this guide and canonical task procedures. They do
-not promise installed MCP servers. Claude's existing specialized agents remain
-optional, read-only planning/review roles; OpenCode can perform the same tasks
-from a normal prompt without importing Claude-specific role syntax. See
+The small adapters route to canonical task procedures. Design commands load
+`.agents/skills/figma-to-code/SKILL.md` and `.agents/skills/ui-to-json/SKILL.md`.
+All project skills live in `.agents/skills/`; `.claude/skills` and
+`.opencode/skills` are relative symlinks to that same source. They do not promise
+installed MCP servers. The eight [role workflows](../workflows/README.md) have
+native adapters in `.claude/agents/` and `.opencode/agents/`; their scope includes
+authorized document-only outputs as well as implementation/planning/review where
+the workflow permits. A role never expands the user's authorization. See
 [Claude commands](https://code.claude.com/docs/en/skills) and
 [OpenCode commands](https://opencode.ai/docs/commands/).
 
@@ -90,21 +95,37 @@ and verification steps. Mark unknown deployment/authentication needs explicitly.
 checks from the development guide. Report command, exit result and relevant
 failure. Do not install dependencies, rewrite files or publish as a side effect.
 
-**Design:** inspect supplied design reference through available authorized tools,
-then existing source, tokens and primitives. Implement semantic Astro markup
-with only necessary interactive islands. Report source gaps and visual/browser
-checks actually performed.
+**Design:** load `.agents/skills/figma-to-code/SKILL.md`. Inspect supplied values
+with authorized design tools, resolve aliases through the actual theme and use
+existing tokens before adding a reusable value or a one-off utility. The skill
+owns the detailed resolution order and reporting contract. Astro owns markup;
+React islands supply only required interaction. Report unavailable design access
+and unexercised visual/browser checks.
 
-**Prompt JSON:** return `objective`, `context_paths`, `constraints`,
-`acceptance_criteria`, `checks` and `open_questions`. Preserve supplied copy;
-label missing design details. Produce JSON in chat unless a file is requested.
+**Prompt JSON:** load `.agents/skills/ui-to-json/SKILL.md`. Preserve the inherited
+`web_structure` section/block contract, with supplied functionality, copy,
+dimensions and styles. Use `tests/fixtures/ui-to-json-output.json` as an
+illustration, not as a mandatory product layout. Resolve consequential gaps one
+question at a time; return complete JSON after every requested revision.
+The skill owns authorized save paths and readback; chat output is the default.
+
+**Policy and retrieval:** `RULES.md` routes to
+[team conventions](../standards/team-conventions.md) and
+[context workflows](../standards/context-workflows.md). Naming, message ownership,
+styling, atomic boundaries and story taxonomy have one shared owner, not separate
+provider interpretations. Claude's path rules and compatibility knowledge files
+point there; OpenCode reaches the same policy through root instructions.
 
 ## Maintain and smoke-check
 
-Change shared policy in `AGENTS.md`/`docs/`, not independently per provider.
+Change shared policy in `AGENTS.md`/`RULES.md`/`docs/` and canonical project skills,
+not independently per provider. Preserve the relative skill symlinks in checkouts;
+validate they resolve after a move rather than making independent provider copies.
 After editing instructions, start fresh sessions at the root when validating
 loading. In Claude, inspect `/memory`; in either runtime, ask it to identify the
 entrypoint and relevant docs for a static landing, a React widget and a data
 mutation. Compare the answers with the architecture guide. Then invoke each
 custom command with a bounded harmless scope. These are manual acceptance
-checks, not runtime tests performed by the template's unit suite.
+checks. `tests/commands.test.ts` checks adapter destinations, token-contract
+markers and the JSON fixture; it does not execute an AI model, inspect Figma,
+verify semantic compliance or exercise a live provider session.

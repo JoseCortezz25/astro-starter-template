@@ -3,4 +3,4 @@ paths:
   - "src/**/*.{ts,tsx,astro}"
 ---
 
-Use English source identifiers and descriptive names matching nearby files. PascalCase component symbols and kebab-case filenames are the local convention.
+For filenames, hooks, schemas, handlers, props, constants or symbols, read `docs/standards/team-conventions.md` before naming new code. Preserve framework-owned filenames.

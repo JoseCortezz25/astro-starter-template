@@ -3,4 +3,4 @@ paths:
   - "src/**/*.{css,astro,tsx}"
 ---
 
-For styling or shadcn composition, read `docs/guides/development.md` and existing `src/styles/global.css` before changing styles.
+For token resolution, variants, repeated CSS or responsive styling, read `docs/standards/team-conventions.md`, `docs/guides/development.md` and `src/styles/global.css` before styling.

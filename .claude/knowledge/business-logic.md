@@ -1,4 +1,5 @@
-# Business capability references
+# Business rule recovery
 
-Read the [canonical reference](../../docs/README.md) for this task.
-This compatibility pointer defines no independent policy.
+For actors, transitions, validation, visibility or invariants, use the business-rule recipe. The starter has no preapproved business domain.
+
+Read the [canonical reference](../../docs/standards/context-workflows.md#recover-business-rules) before acting.

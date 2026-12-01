@@ -1,4 +1,5 @@
-# Context routing
+# Context retrieval
 
-Read the [canonical reference](../../docs/guides/ai-harness.md) for this task.
-This compatibility pointer defines no independent policy.
+For context recovery, targeted retrieval and cross-boundary evidence, follow the focused retrieval procedure.
+
+Read the [canonical reference](../../docs/standards/context-workflows.md) before acting.

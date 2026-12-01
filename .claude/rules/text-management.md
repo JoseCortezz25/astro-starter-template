@@ -3,4 +3,4 @@ paths:
   - "src/**/*.{astro,tsx,ts}"
 ---
 
-For copy ownership, reusable messages or translations, read the UI section of `docs/guides/development.md`.
+For global/capability messages, dynamic copy or validation text, read `docs/standards/team-conventions.md`. Preserve supplied product copy and its owning language.

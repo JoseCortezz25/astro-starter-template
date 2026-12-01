@@ -36,3 +36,6 @@ replacement. Recheck version-sensitive research during upgrades. At review,
 resolve every changed local link, compare documented commands with scripts and
 walk one representative prompt through its router. Never claim an agent runtime
 was tested when only static files were inspected.
+
+- [Team standards](../RULES.md): naming, text, styling and component conventions.
+- [Specialist workflows](workflows/README.md): role procedures, evidence and handoffs.

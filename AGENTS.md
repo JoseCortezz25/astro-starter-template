@@ -37,3 +37,7 @@ versions and available scripts; they are authoritative over prose.
   their own authorization.
 - Existing Claude hooks remain enabled. A blocked operation is a maintainer
   decision, not permission to use another tool to bypass the guard.
+
+Read [team standards](RULES.md) before changing code. For discovery, design,
+implementation planning, audits or knowledge ingestion, select the matching
+[specialist workflow](docs/workflows/README.md) and use its acceptance criteria.

@@ -1,6 +1,10 @@
 ---
-description: Implement an explicitly requested design using existing Astro UI
+description: Implement a supplied Figma design with verified project tokens
 disable-model-invocation: true
 ---
 
-Read AGENTS.md and docs/guides/development.md. Follow the Design procedure in docs/guides/ai-harness.md. Ask for the missing reference if no design was supplied; state unavailable tool access. Reference and task: $ARGUMENTS
+Read `AGENTS.md`, `RULES.md` and `.agents/skills/figma-to-code/SKILL.md`.
+Follow the canonical skill, including its inspection, authorization and output
+contract. Report unavailable design tools; never guess inspected values.
+
+Request: $ARGUMENTS
