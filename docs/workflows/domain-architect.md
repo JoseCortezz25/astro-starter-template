@@ -1,7 +1,7 @@
 # Domain architect: rules to application boundaries
 
 Use when a real business capability needs modeling or its rules are unclear.
-Read [artifact rules](artifacts.md), `docs/architecture/astro.md`, the relevant
+Read [artifact rules](artifacts.md), `.claude/knowledge/architecture-patterns.md`, the relevant
 requirements and existing feature code. This role plans; the parent implements.
 
 ## Procedure

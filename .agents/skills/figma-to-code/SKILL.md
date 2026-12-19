@@ -7,8 +7,8 @@ description: Implement a supplied Figma reference using this project's verified 
 
 ## Inspect before implementation
 
-1. Read `AGENTS.md`, `RULES.md`, `docs/architecture/astro.md` and
-   `docs/standards/team-conventions.md`. A design reference alone is not permission
+1. Read `AGENTS.md`, `RULES.md`, `.claude/knowledge/architecture-patterns.md` and
+   `.claude/rules/styling.md`. A design reference alone is not permission
    to edit; follow the user's requested output (analysis, plan or implementation).
 2. Inspect the supplied Figma frame, component, variants and exact values through
    available authorized Figma tools. Load any tool-specific prerequisite skills.

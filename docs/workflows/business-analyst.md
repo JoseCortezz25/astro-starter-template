@@ -34,8 +34,7 @@ This role produces requirements, not application code or technical commitments.
 
 ## PRD output
 
-Use the [product template](../../.claude/tasks/template/product-template.md),
-inline by default or saved to the existing PRD / `product.md` when authorized.
+Return the PRD inline by default or saved to the existing PRD / `product.md` when authorized.
 It covers summary/problem/value; stakeholders; scope/non-goals/constraints;
 stories, priorities and acceptance criteria; FR/NFR; business rules; data,
 integrations and UI; risk register; measurable success; phases; open questions;

@@ -13,6 +13,5 @@ provider model or copy canonical policy into two places.
 For document-producing roles, permit only authorized artifact work in the
 procedure; tool availability alone is not authorization. Keep application writes,
 commands and installs with the implementation owner. Require evidence, output
-path or inline result, checks/gaps, assumptions and next owner. Session identity
-is optional and runtime-owned. Verify both adapters and their links statically;
+path or inline result, checks/gaps, assumptions and next owner. Verify both adapters and their links statically;
 claim live discovery only after testing fresh sessions in each runtime.

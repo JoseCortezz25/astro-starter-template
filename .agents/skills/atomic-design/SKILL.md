@@ -5,8 +5,8 @@ description: Classify, create, split or refactor concrete UI components into ato
 
 # Atomic componentization
 
-Read `docs/standards/team-conventions.md` for mandatory responsibility boundaries,
-naming and Storybook taxonomy; `docs/architecture/astro.md` owns execution time.
+Read `.claude/rules/folder-structure.md` for mandatory responsibility boundaries,
+naming and Storybook taxonomy; `.claude/knowledge/architecture-patterns.md` owns execution time.
 
 1. Inspect the existing component and its consumers. Reuse protected shadcn
    primitives rather than replacing them. Identify the one responsibility.

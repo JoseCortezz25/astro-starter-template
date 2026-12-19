@@ -23,7 +23,7 @@ require running all eight roles for every feature.
 1. Read [artifact and handoff rules](artifacts.md), then the selected procedure.
 2. Supply the requested outcome verbatim, source paths, constraints, baseline
    for reviews, relevant prior artifacts, and whether document writes are authorized.
-   Supply the existing task/log path when one exists; a runtime session ID is optional.
+   Supply the existing task/log path when one exists.
 3. Inspect evidence, perform the procedure and return its output contract. If a
    product decision blocks progress, ask one focused question and wait.
 4. Pass the resulting artifact to the next role only when it needs that output.

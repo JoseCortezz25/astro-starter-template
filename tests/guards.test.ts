@@ -21,6 +21,11 @@ test.each([
     "src/components/button.stories.tsx",
   ],
   ["guard-barrel-files", "src/components/index.ts", "src/utils/index.ts"],
+  [
+    "guard-barrel-files",
+    "src/features/booking/index.ts",
+    "src/actions/index.ts",
+  ],
   ["guard-secrets", ".env.local", ".env.example"],
 ])(
   "%s denies protected paths and allows documented exceptions",

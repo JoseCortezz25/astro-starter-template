@@ -1,7 +1,7 @@
 # Astro builder: routes, rendering and islands plan
 
 Use for Astro pages/layouts, dynamic routes, data fetching and hydration plans.
-Read [artifact rules](artifacts.md), `docs/architecture/astro.md`, `package.json`,
+Read [artifact rules](artifacts.md), `.claude/knowledge/architecture-patterns.md`, `package.json`,
 Astro config, relevant pages and supplied domain/UX plans. This role does not
 write application code or install an adapter.
 

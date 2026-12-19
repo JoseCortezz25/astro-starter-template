@@ -7,12 +7,11 @@ it does not select a model, install remote tools or assume access to secrets.
 
 | Runtime     | Entry                                              | Task context                                           |
 | ----------- | -------------------------------------------------- | ------------------------------------------------------ |
-| Claude Code | `CLAUDE.md` imports `AGENTS.md` using `@AGENTS.md` | Scoped `.claude/rules/` route to shared standards      |
+| Claude Code | `CLAUDE.md` imports `AGENTS.md` using `@AGENTS.md` | Scoped `.claude/rules/` hold the path-scoped rules     |
 | OpenCode    | Root `AGENTS.md` discovered by the runtime         | Root `RULES.md` and task references are read on demand |
 
-`.CLAUDE.md` is only a legacy notice, not a supported loader filename.
-`opencode.json` declares the official schema without duplicating the root
-instructions or pinning a provider. OpenCode does not automatically apply
+`opencode.json` declares the official schema and MCP servers without duplicating
+the root instructions or pinning a provider. OpenCode does not automatically apply
 Claude rules/hooks as equivalent enforcement. Its behavior is driven by
 `AGENTS.md`, its native permissions and the selected runtime's configuration.
 See [Claude memory/imports](https://code.claude.com/docs/en/memory),
@@ -40,8 +39,11 @@ Both providers have Markdown commands in their native `commands/` folders:
 The small adapters route to canonical task procedures. Design commands load
 `.agents/skills/figma-to-code/SKILL.md` and `.agents/skills/ui-to-json/SKILL.md`.
 All project skills live in `.agents/skills/`; `.claude/skills` and
-`.opencode/skills` are relative symlinks to that same source. They do not promise
-installed MCP servers. The eight [role workflows](../workflows/README.md) have
+`.opencode/skills` are relative symlinks to that same source. MCP servers
+(`shadcn`, `chrome-devtools`, `figma-desktop`) are declared in `.mcp.json` for
+Claude and `opencode.json` for OpenCode; keep both lists identical. They launch
+through `npx` on demand and Figma needs the desktop app running locally, so a
+declared server is not proof it is reachable. The eight [role workflows](../workflows/README.md) have
 native adapters in `.claude/agents/` and `.opencode/agents/`; their scope includes
 authorized document-only outputs as well as implementation/planning/review where
 the workflow permits. A role never expands the user's authorization. See
@@ -59,7 +61,7 @@ See [Claude best practices](https://code.claude.com/docs/en/best-practices).
 
 ```text
 Plan only: add a newsletter form to src/pages/index.astro.
-Read AGENTS.md and docs/architecture/astro.md. Explain static vs request-time
+Read AGENTS.md and .claude/knowledge/architecture-patterns.md. Explain static vs request-time
 tradeoffs, validation and deployment needs. Do not edit files or add services.
 Return affected paths, assumptions and acceptance checks.
 ```
@@ -74,7 +76,7 @@ and stories for supported states. Report the hydration choice and check results.
 
 ```text
 Review only the changed data path for secret leakage and validation failures.
-Read AGENTS.md and docs/architecture/astro.md. Return findings with path:line,
+Read AGENTS.md and .claude/knowledge/architecture-patterns.md. Return findings with path:line,
 impact and a reproducer; distinguish observed defects from missing evidence.
 Do not change files. Do not claim a test passed unless you ran it.
 ```
@@ -82,8 +84,8 @@ Do not change files. Do not claim a test passed unless you ran it.
 For a smaller-context generic model, request one bounded behavior at a time,
 name the exact files/docs and require a short handoff (changed paths, decisions,
 checks, blockers). For Claude, optional plan mode and role delegation can aid
-exploration; they do not change scope or authorization. Never require a made-up
-session ID, a specific Task-tool invocation or a vendor's hidden reasoning.
+exploration; they do not change scope or authorization. Never require a specific
+Task-tool invocation or a vendor's hidden reasoning.
 
 ## Command procedures
 
@@ -109,12 +111,12 @@ illustration, not as a mandatory product layout. Resolve consequential gaps one
 question at a time; return complete JSON after every requested revision.
 The skill owns authorized save paths and readback; chat output is the default.
 
-**Policy and retrieval:** `RULES.md` routes to
-[team conventions](../standards/team-conventions.md) and
-[context workflows](../standards/context-workflows.md). Naming, message ownership,
-styling, atomic boundaries and story taxonomy have one shared owner, not separate
-provider interpretations. Claude's path rules and compatibility knowledge files
-point there; OpenCode reaches the same policy through root instructions.
+**Policy and retrieval:** `RULES.md` is the short policy card. The detail lives in
+`.claude/rules/` (path-scoped conventions) and `.claude/knowledge/` (constraints,
+architecture, structure, stack, context and business rules). Claude loads a rule
+when it touches a matching file. OpenCode reaches the same files through the router
+in `AGENTS.md`. Naming, message ownership, styling, atomic boundaries and story
+taxonomy have one owner each, not separate provider interpretations.
 
 ## Maintain and smoke-check
 

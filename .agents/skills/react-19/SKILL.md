@@ -8,7 +8,7 @@ metadata:
 
 # React islands in Astro
 
-Read `docs/architecture/astro.md` for rendering boundaries and
+Read `.claude/knowledge/architecture-patterns.md` for rendering boundaries and
 `docs/guides/development.md` for tests and stories.
 
 ## Implementation

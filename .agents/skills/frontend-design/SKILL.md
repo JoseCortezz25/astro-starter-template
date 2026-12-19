@@ -5,7 +5,7 @@ compatibility: opencode
 ---
 
 For an established design, preserve supplied typography, colors, copy and brand
-tokens. Read `docs/standards/team-conventions.md` and
+tokens. Read `.claude/rules/styling.md` and
 `.agents/skills/figma-to-code/SKILL.md` when converting a reference. The creative
 guidance below applies only where the brief leaves a design choice open; it does
 not authorize changing the project's existing font or installing a motion library.

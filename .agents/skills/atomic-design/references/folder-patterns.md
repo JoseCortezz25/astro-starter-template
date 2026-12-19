@@ -24,5 +24,5 @@ stays with that capability. Reuse existing paths before adding new conventions.
 Use explicit imports, not re-export barrels. Astro supplies page/layout levels;
 there is no parallel `components/pages/` or `components/templates/` requirement.
 
-See `docs/standards/team-conventions.md` for story titles and
-`docs/architecture/astro.md` for execution/data boundaries.
+See `.claude/rules/storybook.md` for story titles and
+`.claude/knowledge/architecture-patterns.md` for execution/data boundaries.

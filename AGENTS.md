@@ -17,13 +17,16 @@ versions and available scripts; they are authoritative over prose.
 
 ## Context router
 
-| When working on                                       | Read before changing                  |
-| ----------------------------------------------------- | ------------------------------------- |
-| Pages, islands, data, forms, features or architecture | `docs/architecture/astro.md`          |
-| Components, styles, validation, tests or Storybook    | `docs/guides/development.md`          |
-| Agent setup, prompts, commands, rules or maintenance  | `docs/guides/ai-harness.md`           |
-| Documentation or durable decisions                    | `docs/README.md`                      |
-| Why this differs from the Next.js template            | `docs/research/harness-adaptation.md` |
+| When working on                                | Read before changing                                                                                          |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Any change (non-negotiables)                   | `.claude/knowledge/critical-constraints.md`                                                                   |
+| Pages, islands, data or mutations              | `.claude/knowledge/architecture-patterns.md`, `.claude/rules/rendering-and-data.md`, `.claude/rules/forms.md` |
+| File placement, imports or feature boundaries  | `.claude/knowledge/file-structure.md`, `.claude/rules/folder-structure.md`                                    |
+| Naming, TypeScript, copy, styling or Storybook | The matching file in `.claude/rules/`                                                                         |
+| Stack, commands, hooks and CI                  | `.claude/knowledge/tech-stack.md`, `docs/guides/development.md`                                               |
+| Context recovery or business rules             | `.claude/knowledge/context-strategy.md`, `.claude/knowledge/business-logic.md`                                |
+| Agent setup, prompts, commands or maintenance  | `docs/guides/ai-harness.md`                                                                                   |
+| Documentation or durable decisions             | `docs/README.md`                                                                                              |
 
 ## Boundaries
 

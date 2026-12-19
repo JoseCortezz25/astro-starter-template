@@ -8,7 +8,7 @@ metadata:
 
 # TypeScript implementation
 
-Read `docs/standards/team-conventions.md` for the team's type/naming policy and
+Read `.claude/rules/code-quality.md` and `.claude/rules/naming-conventions.md` for the team's type/naming policy and
 `docs/guides/development.md` for runnable checks. Generated library primitives
 retain their upstream conventions.
 

@@ -1,7 +1,7 @@
 # Code reviewer: change, causality and regressions
 
 Use for a scoped diff review with a named baseline and requested concerns.
-Read [artifact rules](artifacts.md), `docs/architecture/astro.md`,
+Read [artifact rules](artifacts.md), `.claude/knowledge/architecture-patterns.md`,
 `docs/guides/development.md` and the supplied requirements/task document.
 This role reports findings; it neither implements fixes nor grants delivery approval.
 

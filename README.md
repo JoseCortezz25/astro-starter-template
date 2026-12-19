@@ -30,11 +30,11 @@ Run `pnpm storybook` for interactive component development. See
 
 Start Claude Code or OpenCode at the repository root. Both use the same
 [project instructions](AGENTS.md); [setup and prompt examples](docs/guides/ai-harness.md)
-explain entrypoints, commands and tool boundaries. No provider keys, MCP servers
-or paid model are configured by this repository.
+explain entrypoints, commands and tool boundaries. MCP servers (`shadcn`, `chrome-devtools`, `figma-desktop`) are declared in
+`.mcp.json` and `opencode.json`; no provider keys or paid model are configured.
 
 ## Documentation
 
 - [Documentation index](docs/README.md): task-based reference routing and ownership.
-- [Astro architecture](docs/architecture/astro.md): landing pages, content and applications.
-- [Adaptation research](docs/research/harness-adaptation.md): what carries over from Next.js and why.
+- [Project knowledge](.claude/knowledge/architecture-patterns.md): rendering, data flow and file structure.
+- [Project rules](.claude/rules/): naming, styling, copy, forms and Storybook conventions.

@@ -3,22 +3,12 @@
 Read the affected source and `package.json` first. The script definitions and
 lockfile are the source of truth for tools and versions.
 
-## UI and validation
+## Conventions
 
-- Compose static pages in Astro and interactive widgets in React. Choose each
-  hydration directive explicitly and test that the intended interaction works.
-- Reuse shadcn primitives in `src/components/ui/` and `cn()` from
-  `src/lib/utils.ts` for conditional React classes. Astro also supports `class:list`.
-- Reuse tokens from `src/styles/global.css`. Prefer Tailwind utilities;
-  scoped Astro CSS is appropriate for component-specific styling. Use dynamic
-  inline values only when the value is genuinely runtime-dependent.
-- Keep semantic HTML, labels, keyboard access, focus, contrast and reduced-motion
-  behavior in scope. Static markup does not need React just to reuse a style.
-- Use strict TypeScript and `unknown` plus narrowing for untrusted input. Zod
-  validates boundaries; infer types from schemas where it avoids drift. Use
-  `astro/zod` for Astro-owned schema APIs and installed `zod` for standalone code.
-- Keep copy near its owner; extract shared messages or translations when reused
-  or localized. A text-map layer is not required for every heading.
+Naming, TypeScript, copy, styling, forms and stories are defined in
+`.claude/rules/`. Rendering and data boundaries are in
+`.claude/knowledge/architecture-patterns.md`. This guide covers the commands,
+enforcement and delivery flow only.
 
 ## Checks
 

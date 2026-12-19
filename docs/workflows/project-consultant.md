@@ -28,9 +28,10 @@ The code/config is evidence; this role is not an infallible source of truth.
 1. **Categorize** supplied knowledge as architecture, procedure, decision, research,
    or feature/business rule. Confirm that storing/updating it is authorized;
    otherwise return a proposed change in chat.
-2. **Select the owner** using `docs/README.md`: architecture in `docs/architecture/`,
-   repeatable procedures in `docs/guides/` or `docs/workflows/`, durable choices in
-   `docs/decisions/`, evidence in `docs/research/`, real capabilities in `docs/features/`.
+2. **Select the owner** using `docs/README.md`: architecture and constraints in `.claude/knowledge/`,
+   path-scoped policy in `.claude/rules/`, repeatable procedures in `docs/guides/` or
+   `docs/workflows/`, durable choices in `docs/decisions/`, real capabilities in
+   `docs/features/`.
    Prefer updating an existing owner to starting a parallel provider knowledge base.
 3. **Reconcile** with current code and decisions. Preserve source/date, distinguish
    confirmed policy from proposal/research and label assumptions. Surface conflicts
@@ -42,7 +43,7 @@ The code/config is evidence; this role is not an infallible source of truth.
    mark replaced decisions superseded and link the replacement when authorized.
 6. **Index** each new durable reference from `docs/README.md` and its relevant router
    when needed for discovery. Provider entrypoints point to the canonical owner,
-   not independent `.claude/knowledge/` and `.opencode/knowledge/` copies. If index/
+   not provider-specific copies of `.claude/knowledge/`, `.claude/rules/` or `docs/`. If index/
    router changes are outside the allowed surface, hand their exact paths to the
    parent and mark discoverability pending.
 7. **Verify and confirm** by reading back changed content, resolving local links

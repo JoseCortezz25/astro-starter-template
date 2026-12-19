@@ -44,7 +44,7 @@ Library can't use class?→ style prop with var() constants
 <div className="bg-slate-800" />
 ```
 
-Read `src/styles/global.css` and `docs/standards/team-conventions.md` first.
+Read `src/styles/global.css` and `.claude/rules/styling.md` first.
 For supplied design values, follow `.agents/skills/figma-to-code/SKILL.md`:
 resolve aliases and existing tokens, add a reusable missing token when authorized,
 and allow arbitrary literal colors only for a genuine one-off with no equivalent.
