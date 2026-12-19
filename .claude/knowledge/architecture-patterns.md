@@ -1,335 +1,72 @@
-# Architecture Patterns
+# Architecture patterns
 
-**Arquitectura del proyecto: Astro Islands + Screaming Architecture + Atomic Design.**
+Use the framework's rendering boundary first. Add domain layers only when they
+hide real business complexity. A landing page needs no repository, state library
+or domain interview.
 
----
+## Choose the execution model
 
-## 1. Arquitectura General: Astro Islands
+| Workload                 | Default                                             | Add only when needed                               |
+| ------------------------ | --------------------------------------------------- | -------------------------------------------------- |
+| Landing or brochure      | `.astro` pages/layouts and static content           | A script or a small React island for interaction   |
+| Blog, docs or catalog    | Content collections with a validated schema         | A remote loader or request-time data for freshness |
+| Personalized application | Explicit request-time routes and deployment adapter | Feature services, repositories and authorization   |
 
-### Concepto Central
+The starter ships no server adapter. Choose an adapter and a prerender policy
+deliberately before building personalized pages, server islands or mutations.
+See [on-demand rendering](https://docs.astro.build/en/guides/on-demand-rendering/).
 
-Astro renderiza **HTML estático en el servidor por defecto**. JavaScript solo llega al cliente donde es estrictamente necesario — los "islands".
+## Islands
 
-```
-┌─────────────────────────────────────────────────┐
-│              .astro page / layout               │
-│         (Server-rendered HTML, 0 JS)            │
-│                                                 │
-│   ┌──────────────┐    ┌──────────────────────┐  │
-│   │  Static HTML │    │   React Island       │  │
-│   │  (text, img) │    │   client:load        │  │
-│   │   NO JS ✅   │    │   (hydrated, JS) ⚡  │  │
-│   └──────────────┘    └──────────────────────┘  │
-│                                                 │
-│              ┌──────────────────────┐           │
-│              │   React Island       │           │
-│              │   client:visible     │           │
-│              │   (lazy hydration)   │           │
-│              └──────────────────────┘           │
-└─────────────────────────────────────────────────┘
-```
+Astro renders framework components to HTML unless a `client:*` directive asks
+for hydration.
 
-### Regla de Oro
+- `client:load`: interaction needed immediately.
+- `client:visible`: below-the-fold widgets.
+- `client:idle`: non-critical UI.
+- `client:only="react"`: skips server rendering; browser-only code only.
 
-> Si el componente NO necesita interactividad del usuario ni APIs del browser → debe ser HTML estático en un `.astro` file. NO uses React para esto.
+Separate islands are separate React roots. Ordinary React context does not cross
+them. Prefer one cohesive island, or explicit events or a store when sharing is
+real. Static markup does not need React just to reuse a style.
+See [islands](https://docs.astro.build/en/concepts/islands/).
 
----
+## Data flow
 
-## 2. Directivas de Hidratación
-
-| Directiva          | Cuándo usar                                          | Comportamiento                       |
-| ------------------ | ---------------------------------------------------- | ------------------------------------ |
-| `client:load`      | UI crítica que necesita interactividad inmediata     | Hidrata apenas llega el bundle       |
-| `client:idle`      | Elementos secundarios interactivos                   | Hidrata cuando el browser está idle  |
-| `client:visible`   | Contenido below-the-fold                             | Hidrata al entrar en viewport        |
-| `client:media`     | Dependiente del tamaño de pantalla                   | Hidrata solo si media query coincide |
-| `client:only`      | Componentes solo-browser (no SSR)                   | Omite SSR completamente              |
-
-```astro
----
-import Counter from '@/components/ui/counter.tsx';
-import HeavyChart from '@/components/organisms/heavy-chart.tsx';
-import MobileMenu from '@/components/organisms/mobile-menu.tsx';
----
-
-<!-- Interactivo de inmediato -->
-<Counter client:load />
-
-<!-- Carga lazy al hacer scroll -->
-<HeavyChart client:visible />
-
-<!-- Solo en móvil -->
-<MobileMenu client:media="(max-width: 768px)" />
+```text
+Static:       content/loader -> schema -> page/layout -> HTML + public props
+Request-time: request -> authorization/validation -> use case -> repository -> DTO -> response
+Browser:      hydrated island -> action/endpoint -> validated result -> local UI state
 ```
 
----
-
-## 3. Regla Crítica: Aislamiento de Islands
-
-**⚠️ CRÍTICO**: Los islands son **completamente aislados**. React Context NO se comparte entre islands distintos.
-
-```astro
-<!-- ❌ INCORRECTO: context de CartProvider NO llega a ProductCard -->
-<CartProvider client:load />
-<ProductCard client:load />  <!-- No tiene acceso al CartContext -->
-```
-
-**Solución**: Agrupa componentes que comparten estado en un único componente React padre:
-
-```tsx
-// src/components/organisms/shop-section.tsx
-export function ShopSection() {
-  const [cart, setCart] = useState([]);
-  return (
-    <CartContext.Provider value={{ cart, setCart }}>
-      <ProductCard />
-      <CartSummary />
-    </CartContext.Provider>
-  );
-}
-```
-
-```astro
-<!-- ✅ CORRECTO: un solo island, contexto compartido internamente -->
-<ShopSection client:load />
-```
-
----
-
-## 4. Estado Compartido entre Islands
-
-Para estado que **múltiples islands independientes** necesitan leer/escribir, usa **Nanostores**:
-
-```bash
-pnpm add nanostores @nanostores/react
-```
-
-```typescript
-// src/lib/stores/cart.store.ts
-import { atom, map } from 'nanostores';
-
-export const cartItems = atom<CartItem[]>([]);
-export const isCartOpen = atom(false);
-```
-
-```tsx
-// Cualquier island puede suscribirse
-import { useStore } from '@nanostores/react';
-import { cartItems } from '@/lib/stores/cart.store';
-
-export function CartIcon() {
-  const items = useStore(cartItems);
-  return <span>{items.length}</span>;
-}
-```
-
----
-
-## 5. Capas del Proyecto
-
-### Capa 1: Pages (`src/pages/`)
-
-**Responsabilidad**: Routing, layout de página, data fetching a nivel de página.
-
-```astro
----
-// src/pages/blog/[slug].astro
-import { getCollection } from 'astro:content';
-import Layout from '@/layouts/base-layout.astro';
-
-export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  return posts.map(post => ({ params: { slug: post.slug }, props: { post } }));
-}
-
-const { post } = Astro.props;
----
-
-<Layout title={post.data.title}>
-  <article>{/* content */}</article>
-</Layout>
-```
-
-**Reglas**:
-- ✅ Puede importar: layouts, components, domains, lib
-- ❌ NO debe contener: lógica de negocio compleja
-- Solo `src/pages/` genera rutas
-
----
-
-### Capa 2: Layouts (`src/layouts/`)
-
-**Responsabilidad**: Templates de página reutilizables (HTML base, head, nav, footer).
-
-```astro
----
-// src/layouts/base-layout.astro
-interface Props {
-  title: string;
-  description?: string;
-}
-const { title, description } = Astro.props;
----
-<html lang="en">
-  <head>
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
-  </head>
-  <body>
-    <slot />
-  </body>
-</html>
-```
-
----
-
-### Capa 3: Components (`src/components/`)
-
-**Responsabilidad**: Componentes UI reutilizables sin lógica de negocio.
-
-- `ui/` → shadcn components (generados por CLI, no editar manualmente)
-- `atoms/` → componentes simples (logo, badge, icon-button)
-- `molecules/` → composición de atoms (search-bar, form-field)
-- `organisms/` → composición de molecules (header, hero-section)
-- `layout/` → nav, sidebar, footer
-
-**Reglas**:
-- ✅ Puede importar: otros components, lib, utils
-- ❌ NO importar desde: domains, pages
-
----
-
-### Capa 4: Domains (`src/domains/`)
-
-**Responsabilidad**: Lógica de negocio encapsulada por feature.
-
-```
-src/domains/
-└── landing/
-    ├── components/
-    │   ├── atoms/
-    │   └── molecules/
-    ├── data/               # Datos estáticos del dominio (no DB queries)
-    │   └── features.ts
-    └── messages.ts         # Textos del dominio
-```
-
----
-
-### Capa 5: API Routes (`src/pages/api/`)
-
-**Responsabilidad**: Endpoints de servidor (solo en modo SSR/hybrid).
-
-```typescript
-// src/pages/api/contact.ts
-export async function POST({ request }: { request: Request }) {
-  const data = await request.json();
-  // Lógica del servidor...
-  return new Response(JSON.stringify({ success: true }), {
-    headers: { 'Content-Type': 'application/json' }
-  });
-}
-```
-
----
-
-### Capa 6: Lib (`src/lib/`)
-
-**Responsabilidad**: Configuraciones, inicializaciones, stores de nanostores, utilidades compartidas.
-
-```
-src/lib/
-├── utils.ts          # cn() utility (clsx + tailwind-merge)
-├── stores/           # Nanostores para cross-island state
-│   └── ui.store.ts
-└── api.ts            # Cliente API (si aplica)
-```
-
----
-
-## 6. Diagrama de Dependencias
-
-```
-pages/         → layouts, components, domains, lib, utils
-layouts/       → components, lib, utils
-components/    → otros components, lib, utils
-domains/       → components, lib, utils
-lib/           → utils
-utils/         → nada (funciones puras)
-pages/api/     → lib, utils (solo SSR mode)
-```
-
----
-
-## 7. Data Fetching
-
-### En Frontmatter (recomendado para SSG)
-
-```astro
----
-// Top-level await — data se fetcha en build time
-const response = await fetch('https://api.example.com/data');
-const data = await response.json();
----
-<h1>{data.title}</h1>
-```
-
-### Con Content Collections (datos locales tipados)
-
-```astro
----
-import { getCollection } from 'astro:content';
-
-const posts = await getCollection('blog');
-const recent = posts
-  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
-  .slice(0, 5);
----
-```
-
-### En Islands React (runtime)
-
-```tsx
-// Solo cuando necesitas data dinámica post-load
-import { useState, useEffect } from 'react';
-
-export function LiveData() {
-  const [data, setData] = useState(null);
-  useEffect(() => {
-    fetch('/api/data').then(r => r.json()).then(setData);
-  }, []);
-  return data ? <div>{data.value}</div> : <Skeleton />;
-}
-```
-
----
-
-## 8. Patrones a Evitar
-
-❌ **Usar React donde basta HTML estático**
-```astro
-<!-- ❌ React island innecesario para contenido estático -->
-<StaticTextBlock client:load />
-
-<!-- ✅ Solo .astro -->
-<p>Texto estático</p>
-```
-
-❌ **`client:load` por defecto sin considerar alternativas**
-```astro
-<!-- ❌ Carga todo inmediatamente -->
-<HeavyWidget client:load />
-
-<!-- ✅ Solo cuando es visible -->
-<HeavyWidget client:visible />
-```
-
-❌ **Múltiples islands para un flujo que comparte estado**
-```astro
-<!-- ❌ No pueden compartir contexto React -->
-<SearchInput client:load />
-<SearchResults client:load />
-
-<!-- ✅ Un solo island padre -->
-<SearchFeature client:load />
-```
+- Static frontmatter keeps the data it fetched at build time until the next build.
+- Content collections are the boundary for structured editorial data. Keep schemas
+  and loaders in `src/content.config.ts` and use the collection APIs instead of
+  wrapping every Markdown file in a repository. Check the installed Astro version
+  for the `astro/zod` import. See [collections](https://docs.astro.build/en/guides/content-collections/).
+- Application data sits behind a focused server-side function. Add a repository
+  interface only when domain policy, several storage implementations, repeated
+  queries or test substitution justify it.
+- A service or use case owns business rules. An adapter owns SQL or HTTP details.
+  Domain code never imports Astro request types or React.
+- Inject the implementation at the route or action boundary. No global service locator.
+- Handle forbidden, invalid, missing and upstream failure separately when the
+  capability needs them.
+
+## Mutations and state
+
+- Astro Actions are typed, validated backend functions. Register them in
+  `src/actions/index.ts`, validate input, and authorize protected operations in
+  the handler. Use endpoints for webhooks and custom HTTP contracts. Actions and
+  HTML form calls to them need an on-demand rendered page and an adapter.
+  See [Actions](https://docs.astro.build/en/guides/actions/).
+- Local React state covers island interaction. Add a cross-island store or a
+  server-cache library only with a concrete lifecycle and ownership requirement.
+- React Hook Form is optional for complex React forms. Plain HTML forms are valid.
+
+## Organization that grows with the product
+
+Keep `src/pages/`, `src/layouts/`, `src/components/ui/` and `src/lib/`. When real
+business capabilities appear, group them by capability, not by technical layer.
+See `file-structure.md` for the layout. This is conditional screaming architecture:
+never generate folders ahead of need.

@@ -1,118 +1,37 @@
 ---
-paths: src/**/*.{ts,tsx,astro}
+paths:
+  - "src/**/*"
 ---
 
-# Folder Structure
+# Folder structure
 
-Estructura del proyecto basada en **Screaming Architecture + Atomic Design** adaptada para **Astro**.
+See `.claude/knowledge/file-structure.md` for the full layout and the growth path.
 
-**Nota**: Este proyecto usa Astro, NO Next.js. No hay carpeta `app/`. El routing es file-based en `src/pages/`.
+## Placement
 
----
+- Routes in `src/pages/`, layouts in `src/layouts/`. Astro owns these; do not build a
+  parallel template or page component hierarchy.
+- Reusable UI in `src/components/{atoms,molecules,organisms,layout}`. Primitives in
+  `src/components/ui/` are generated and protected.
+- Domain-independent helpers in `src/lib/`. A business capability gets its own
+  folder (`src/features/<capability>/`) only when one really exists.
+- Create a folder when a real file needs it, never in advance.
 
-## Estructura completa
+## Component boundaries
 
-```
-/src
-├── pages/                          # [REQUERIDO] File-based routing de Astro
-│   ├── index.astro                 # /
-│   ├── about.astro                 # /about
-│   ├── blog/
-│   │   ├── index.astro             # /blog
-│   │   └── [slug].astro            # /blog/:slug (SSG con getStaticPaths)
-│   └── api/                        # Endpoints servidor (solo SSR/hybrid)
-│       └── contact.ts              # POST /api/contact
-│
-├── layouts/                        # Templates de página
-│   ├── base-layout.astro           # Layout base (html, head, body)
-│   └── blog-layout.astro
-│
-├── components/                     # Componentes UI reutilizables (sin lógica de negocio)
-│   ├── ui/                         # shadcn components (generados por CLI — no editar)
-│   │   ├── button.tsx
-│   │   └── input.tsx
-│   ├── atoms/                      # Componentes simples
-│   │   ├── logo.astro
-│   │   └── badge.tsx
-│   ├── molecules/                  # Composición de atoms
-│   │   ├── search-bar.tsx
-│   │   └── nav-link.astro
-│   ├── organisms/                  # Secciones completas
-│   │   ├── hero-section.astro
-│   │   └── feature-grid.astro
-│   └── layout/                     # Estructuras globales
-│       ├── site-header.astro
-│       └── site-footer.astro
-│
-├── domains/                        # Lógica de negocio por feature (Screaming Architecture)
-│   └── landing/
-│       ├── components/
-│       │   ├── atoms/
-│       │   └── molecules/
-│       ├── data/                   # Datos estáticos del dominio
-│       │   └── features.ts
-│       └── messages.ts
-│
-├── content/                        # [RESERVADO] Content Collections de Astro
-│   ├── config.ts
-│   └── blog/
-│       └── first-post.md
-│
-├── assets/                         # Imágenes (optimizadas por Astro Image)
-│   └── hero.png
-│
-├── styles/
-│   └── global.css                  # Tailwind v4 + @theme + shadcn tokens
-│
-└── lib/
-    ├── utils.ts                    # cn() utility
-    ├── stores/                     # Nanostores (cross-island state)
-    │   └── ui.store.ts
-    └── hooks/                      # Hooks React reutilizables
-        └── use-media-query.ts
-```
+- **Atom:** one presentational unit. **Molecule:** one coordinated UI task.
+  **Organism:** a complete feature section.
+- Atoms and molecules receive props and emit callbacks. They own UI state, not
+  domain policy and not direct API calls.
+- Organisms may coordinate feature hooks and services. Domain rules live in focused
+  services.
+- The layout or parent owns external margins and positioning.
+- Avoid business prop drilling through UI-only layers. Scope context to one cohesive
+  island, because separate islands do not share it.
 
----
+## Imports
 
-## Reglas de ubicación
-
-### ¿Dónde va un componente nuevo?
-
-1. ¿Solo HTML estático? → `.astro` file
-2. ¿Necesita interactividad? → `.tsx` file con `client:*` en el template que lo use
-3. ¿Específico de un dominio? → `src/domains/{domain}/components/{level}/`
-4. ¿Reutilizable globalmente? → `src/components/{atoms|molecules|organisms}/`
-5. ¿Generado por shadcn CLI? → `src/components/ui/` (no editar manualmente)
-
-### Tabla de referencia rápida
-
-| Tipo                                 | Ubicación                               |
-| ------------------------------------ | --------------------------------------- |
-| Página / ruta                        | `src/pages/`                            |
-| Template de página                   | `src/layouts/`                          |
-| Componente shadcn (CLI)              | `src/components/ui/`                    |
-| Atom global                          | `src/components/atoms/`                 |
-| Molecule global                      | `src/components/molecules/`             |
-| Organism global                      | `src/components/organisms/`             |
-| Componente de dominio                | `src/domains/{domain}/components/`      |
-| Datos estáticos de dominio           | `src/domains/{domain}/data/`            |
-| Textos de dominio                    | `src/domains/{domain}/messages.ts`      |
-| Hook React de dominio                | `src/domains/{domain}/hooks/`           |
-| Hook React reutilizable              | `src/lib/hooks/`                        |
-| Nanostore (cross-island state)       | `src/lib/stores/`                       |
-| Utilidad pura                        | `src/lib/utils.ts`                      |
-| Endpoint servidor                    | `src/pages/api/{name}.ts`               |
-| Schema Zod (form)                    | `src/domains/{domain}/{name}.schema.ts` |
-| Content collections                  | `src/content/`                          |
-| Assets optimizados                   | `src/assets/`                           |
-| Assets estáticos (sin procesar)      | `public/`                               |
-
----
-
-## Lo que NO existe en este proyecto (es Astro, no Next.js)
-
-- ❌ `src/app/` — no hay App Router
-- ❌ `actions.ts` — no hay Server Actions
-- ❌ `use server` / `use client` — directivas de Next.js
-- ❌ `getServerSideProps` / `getStaticProps` — API de Next.js
-- ❌ `middleware.ts` en raíz — en Astro los middlewares van en `src/middleware.ts`
+- Use explicit imports and the `@/*` alias. Do not create barrel files.
+- Exactly two `index.ts` files are allowed: `src/utils/index.ts` and the Astro
+  Actions entrypoint `src/actions/index.ts`, which must only register actions.
+- Features expose narrow interfaces. Do not import another capability's internals.

@@ -1,13 +1,32 @@
 ---
-paths: src/**/*.{ts,tsx}
+paths:
+  - "src/**/*.{css,astro,tsx}"
 ---
 
-The approach to style management is primarily based on Tailwind CSS along with shadcn/ui components. To maintain style consistency and reduce repetition, we will implement an organized system for creating and applying classes.
+# Styling
 
-For frequently repeated styles, it is recommended to use the @apply directive in separate CSS files named according to the entity/component. This allows for visual consistency throughout the application while leveraging the efficiency of Tailwind.
+- Reuse tokens from `src/styles/global.css`, Tailwind utilities and shadcn
+  primitives before adding CSS. Read the tokens before inventing a value.
+- `cn()` from `src/lib/utils.ts` merges conditional classes in React. Astro files
+  use `class:list`. Never build class names by string interpolation.
+- Reuse the existing variant helpers for sizes and states. Define new variants the
+  same way the component already does.
+- Design mobile-first.
+- Static values use utilities. Inline styles are for genuinely runtime-dependent
+  values only.
+- Extract a repeated group of styles into focused component CSS using `@apply`
+  with registered utilities. Scoped Astro CSS is valid for component-specific needs
+  that utilities cannot express.
+- Static markup does not need a React component just to reuse a style.
 
-Each reusable UI component must have its variants and styled states clearly defined. More complex or specific styles should be extracted into separate files and applied using @apply, instead of long strings of classes within the components.
+```tsx
+<button
+  className={cn("px-4 py-2", isActive && "bg-primary text-primary-foreground")}
+/>
+```
 
-For components with style variations based on properties, we will implement utility functions for class construction that generate the appropriate combinations based on the received props. This keeps the styling logic encapsulated and facilitates maintenance.
-
-A mobile-first approach will be used for all responsive designs, leveraging Tailwind's capabilities to create adaptable interfaces for different screen sizes in a consistent and predictable manner.
+```astro
+<a class:list={["link", { "link--active": isActive }]} href={href}>
+  {label}
+</a>
+```
